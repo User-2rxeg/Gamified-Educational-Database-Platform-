@@ -1,0 +1,33 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model IEnumerable<Leaderboard>
+
+<h2>Leaderboards</h2>
+@foreach (var leaderboard in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>@leaderboard.Title</h5>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>User</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var entry in leaderboard.Entries.OrderBy(e => e.Rank))
+                    {
+                        <tr>
+                            <td>@entry.Rank</td>
+                            <td>@entry.User.Name</td>
+                            <td>@entry.Score</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <a asp-action="MyRank" asp-route-leaderboardId="@leaderboard.LeaderboardId" class="btn btn-primary">My Rank</a>
+        </div>
+    </div>
+}

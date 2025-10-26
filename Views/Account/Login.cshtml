@@ -1,0 +1,107 @@
+﻿@using Gamified_Educational_Database_Platform_.Models.ViewModels
+@model LoginViewModel
+
+<div class="auth-wrapper">
+    <div class="card auth-card">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <i class="bi bi-mortarboard-fill display-1 text-primary"></i>
+                <h1 class="h3">Welcome Back</h1>
+                <p class="text-muted">Sign in to your account</p>
+            </div>
+
+            @if (!ViewContext.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    <div class="d-flex">
+                        <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
+                        <div asp-validation-summary="All" class="text-danger list-unstyled mb-0"></div>
+                    </div>
+                </div>
+            }
+
+            <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" class="needs-validation" novalidate>
+                <div class="form-floating mb-3">
+                    <input asp-for="Email" class="form-control" placeholder="name@example.com" required autocomplete="email">
+                    <label asp-for="Email"></label>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Password" class="form-control" placeholder="Password" required autocomplete="current-password">
+                    <label asp-for="Password"></label>
+                    <div class="invalid-feedback">Please enter your password.</div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input asp-for="RememberMe" class="form-check-input">
+                            <label asp-for="RememberMe" class="form-check-label"></label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <a href="@Url.Action("ForgotPassword")" class="text-decoration-none small">Forgot password?</a>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-4">
+                <div class="text-center text-muted mb-4">Or continue with</div>
+                <div class="d-grid gap-2">
+                    <a href="@Url.Action("ExternalLogin", "Account", new { provider = "Google", returnUrl = ViewData["ReturnUrl"] })" 
+                       class="btn btn-outline-dark">
+                        <img src="~/images/google.svg" alt="Google" class="me-2" height="20">
+                        Sign in with Google
+                    </a>
+                    <a href="@Url.Action("ExternalLogin", "Account", new { provider = "Microsoft", returnUrl = ViewData["ReturnUrl"] })" 
+                       class="btn btn-outline-primary">
+                        <i class="bi bi-microsoft me-2"></i>
+                        Sign in with Microsoft
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="text-muted">
+                    Don't have an account? 
+                    <a href="@Url.Action("Register")" class="text-decoration-none">Create one</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function() {
+            'use strict'
+            
+            const forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+
+            // Focus first input on page load
+            const emailInput = document.getElementById('Email')
+            if (emailInput) {
+                emailInput.focus()
+            }
+        })()
+    </script>
+}

@@ -1,0 +1,14 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model LeaderboardEntry
+
+<h2>My Rank</h2>
+@if (Model != null)
+{
+    <p>Rank: @Model.Rank</p>
+    <p>Score: @Model.Score</p>
+}
+else
+{
+    <p>Not in leaderboard.</p>
+}

@@ -1,0 +1,11 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model IEnumerable<QuestParticipant>
+
+<h2>Quest Progress</h2>
+<ul>
+    @foreach (var qp in Model)
+    {
+        <li>@qp.Quest.Title - Completed: @qp.Completed</li>
+    }
+</ul>

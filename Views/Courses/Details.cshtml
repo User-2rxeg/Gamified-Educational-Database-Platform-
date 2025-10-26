@@ -1,0 +1,24 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model Course
+
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+<h3>Modules</h3>
+@foreach (var module in Model.Modules)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>@module.Title</h5>
+            <p>@module.Description</p>
+            <h6>Activities</h6>
+            <ul>
+                @foreach (var activity in module.Activities)
+                {
+                    <li>@activity.ActivityType: @activity.InstructionDetails (Max Points: @activity.MaxPoints)</li>
+                }
+            </ul>
+            <a asp-controller="DiscussionForums" asp-action="Index" asp-route-moduleId="@module.ModuleId" class="btn btn-secondary">View Forums</a>
+        </div>
+    </div>
+}

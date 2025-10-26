@@ -1,0 +1,40 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model IEnumerable<Notification>
+
+<h2>Notifications</h2>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Message</th>
+            <th>Timestamp</th>
+            <th>Urgency</th>
+            <th>Read</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var notification in Model)
+        {
+            <tr>
+                <td>@notification.Message</td>
+                <td>@notification.Timestamp</td>
+                <td>@notification.UrgencyLevel</td>
+                <td>@(notification.IsRead ? "Yes" : "No")</td>
+                <td>
+                    @if (!notification.IsRead)
+                    {
+                        <form asp-action="MarkAsRead" method="post">
+                            <input type="hidden" name="id" value="@notification.NotificationId" />
+                            <button type="submit" class="btn btn-primary">Mark as Read</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

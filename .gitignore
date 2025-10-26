@@ -1,0 +1,55 @@
+﻿# Ignore build output
+bin/
+obj/
+
+# Ignore development files
+.vs/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+
+# Ignore IDE files
+.idea/
+*.sln.iml
+*.DotSettings.user
+
+# Ignore user-specific files
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Ignore package dependencies
+node_modules/
+packages/
+bower_components/
+
+# Ignore environment-specific files
+appsettings.Development.json
+*.env
+
+# Ignore database files
+*.mdf
+*.ldf
+*.db
+
+# Ignore uploaded files
+wwwroot/uploads/
+
+# Ignore temporary files
+*.tmp
+*.swp
+*~
+*.bak
+
+# Ignore OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

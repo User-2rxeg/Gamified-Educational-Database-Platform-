@@ -1,0 +1,175 @@
+﻿@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Instructor Dashboard";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>Instructor Dashboard</h2>
+        </div>
+        <div class="col text-end">
+            <a asp-controller="Courses" asp-action="Create" class="btn btn-primary">Create New Course</a>
+            <a asp-action="AddQuest" class="btn btn-success">Create Quest</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">My Courses</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Students</th>
+                                    <th>Modules</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var course in Model)
+                                {
+                                    <tr>
+                                        <td>@course.Title</td>
+                                        <td>@course.Enrollments.Count()</td>
+                                        <td>@course.Modules.Count()</td>
+                                        <td>
+                                            <a asp-controller="Courses" asp-action="Details" asp-route-id="@course.Id" class="btn btn-info btn-sm">View</a>
+                                            <a asp-action="EnrolledLearners" asp-route-courseId="@course.Id" class="btn btn-secondary btn-sm">Students</a>
+                                            <a asp-action="ModulesByDifficulty" asp-route-courseId="@course.Id" class="btn btn-warning btn-sm">Modules</a>
+                                            <a asp-action="AssessmentAnalytics" asp-route-courseId="@course.Id" class="btn btn-primary btn-sm">Analytics</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#addActivityModal">
+                            <i class="bi bi-plus-circle"></i> Add Learning Activity
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#awardAchievementModal">
+                            <i class="bi bi-trophy"></i> Award Achievement
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#defineGoalModal">
+                            <i class="bi bi-flag"></i> Define Learning Goal
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#updateGradeModal">
+                            <i class="bi bi-pencil"></i> Update Assessment Grade
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Statistics</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="statsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div class="modal fade" id="addActivityModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Learning Activity</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="AddActivity" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Module</label>
+                        <select name="ModuleId" class="form-select" required>
+                            @foreach (var course in Model)
+                            {
+                                foreach (var module in course.Modules)
+                                {
+                                    <option value="@module.Id">@course.Title - @module.Title</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Activity Type</label>
+                        <input type="text" name="ActivityType" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Instructions</label>
+                        <textarea name="InstructionDetails" class="form-control" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Add Activity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Similar modals for other quick actions -->
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Initialize stats chart
+        const ctx = document.getElementById('statsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Students', 'Courses', 'Modules', 'Activities'],
+                datasets: [{
+                    label: 'Statistics',
+                    data: [
+                        @Model.Sum(c => c.Enrollments.Count()),
+                        @Model.Count(),
+                        @Model.Sum(c => c.Modules.Count()),
+                        @Model.Sum(c => c.Modules.Sum(m => m.Activities.Count()))
+                    ],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.2)',
+                        'rgba(54, 162, 235, 0.2)',
+                        'rgba(255, 206, 86, 0.2)',
+                        'rgba(75, 192, 192, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+}

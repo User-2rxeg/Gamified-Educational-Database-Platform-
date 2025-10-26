@@ -1,0 +1,20 @@
+﻿@model IEnumerable<dynamic>
+
+<h2>Emotional Feedback Trends</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Emotional State</th>
+            <th>Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.State</td>
+                <td>@item.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>

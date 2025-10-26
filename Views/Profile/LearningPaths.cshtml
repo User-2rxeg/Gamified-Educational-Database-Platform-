@@ -1,0 +1,24 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model IEnumerable<LearningPath>
+
+<h2>My Learning Paths</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Completion Status</th>
+            <th>Custom Content</th>
+            <th>Adaptive Rules</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var path in Model)
+        {
+            <tr>
+                <td>@path.CompletionStatus</td>
+                <td>@path.CustomContent</td>
+                <td>@path.AdaptiveRules</td>
+            </tr>
+        }
+    </tbody>
+</table>

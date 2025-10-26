@@ -1,0 +1,41 @@
+﻿@model IEnumerable<InteractionLog>
+@{
+    ViewData["Title"] = "User Interaction Logs";
+}
+
+<div class="container mt-4">
+    <h2>User Interaction Logs</h2>
+    <h4>User: @Model.FirstOrDefault()?.Learner.Name</h4>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Action</th>
+                            <th>Details</th>
+                            <th>IP Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var log in Model)
+                        {
+                            <tr>
+                                <td>@log.Timestamp.ToString("g")</td>
+                                <td>@log.Action</td>
+                                <td>@log.Details</td>
+                                <td>@log.IpAddress</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Index" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>

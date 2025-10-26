@@ -1,0 +1,188 @@
+﻿@model IEnumerable<Module>
+@{
+    ViewData["Title"] = "Modules by Difficulty";
+}
+
+<div class="container mt-4">
+    <h2>Modules by Difficulty</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Module List</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Difficulty</th>
+                                    <th>Activities</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var module in Model)
+                                {
+                                    <tr>
+                                        <td>@module.Title</td>
+                                        <td>
+                                            <span class="badge bg-@(module.Difficulty switch {
+                                                "Beginner" => "success",
+                                                "Intermediate" => "warning",
+                                                "Advanced" => "danger",
+                                                _ => "secondary"
+                                            })">
+                                                @module.Difficulty
+                                            </span>
+                                        </td>
+                                        <td>@module.Activities.Count()</td>
+                                        <td>
+                                            <a href="#" class="btn btn-primary btn-sm" onclick="showActivities(@module.Id)">View Activities</a>
+                                            <a href="#" class="btn btn-info btn-sm" onclick="addActivity(@module.Id)">Add Activity</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Difficulty Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="difficultyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Quick Stats</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Total Modules
+                            <span class="badge bg-primary rounded-pill">@Model.Count()</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Total Activities
+                            <span class="badge bg-info rounded-pill">@Model.Sum(m => m.Activities.Count())</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Average Activities per Module
+                            <span class="badge bg-success rounded-pill">@(Model.Any() ? Math.Round(Model.Average(m => m.Activities.Count()), 1) : 0)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Activity Modal -->
+<div class="modal fade" id="activityModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Module Activities</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="activityList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Activity Modal -->
+<div class="modal fade" id="addActivityModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Activity</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="addActivityForm" asp-action="AddActivity" method="post">
+                <div class="modal-body">
+                    <input type="hidden" id="moduleId" name="ModuleId" />
+                    <div class="mb-3">
+                        <label class="form-label">Activity Type</label>
+                        <select name="ActivityType" class="form-select" required>
+                            <option value="Reading">Reading</option>
+                            <option value="Video">Video</option>
+                            <option value="Quiz">Quiz</option>
+                            <option value="Exercise">Exercise</option>
+                            <option value="Project">Project</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
+                        <input type="text" name="Title" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Instructions</label>
+                        <textarea name="InstructionDetails" class="form-control" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Add Activity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Initialize difficulty distribution chart
+        const ctx = document.getElementById('difficultyChart').getContext('2d');
+        const difficulties = ['Beginner', 'Intermediate', 'Advanced'];
+        const counts = difficulties.map(d => 
+            @Html.Raw(Json.Serialize(Model.Count(m => m.Difficulty == "d")))
+        );
+        
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: difficulties,
+                datasets: [{
+                    data: counts,
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.2)',
+                        'rgba(255, 206, 86, 0.2)',
+                        'rgba(255, 99, 132, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        function showActivities(moduleId) {
+            // Implement activity display logic
+            $('#activityModal').modal('show');
+        }
+
+        function addActivity(moduleId) {
+            document.getElementById('moduleId').value = moduleId;
+            $('#addActivityModal').modal('show');
+        }
+    </script>
+}

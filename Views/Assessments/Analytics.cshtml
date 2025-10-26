@@ -1,0 +1,23 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model IEnumerable<AssessmentScore>
+
+<h2>Assessment Analytics</h2>
+<p>Average Score: @ViewBag.Average</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Learner</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var score in Model)
+        {
+            <tr>
+                <td>@score.Learner.Name</td>
+                <td>@score.Points</td>
+            </tr>
+        }
+    </tbody>
+</table>

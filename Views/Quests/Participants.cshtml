@@ -1,0 +1,11 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model IEnumerable<QuestParticipant>
+
+<h2>Quest Participants</h2>
+<ul>
+    @foreach (var participant in Model)
+    {
+        <li>@participant.Learner.Name - Completed: @participant.Completed</li>
+    }
+</ul>

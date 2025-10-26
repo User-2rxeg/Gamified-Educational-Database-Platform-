@@ -1,0 +1,41 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model IEnumerable<Goal>
+
+<h2>My Goals</h2>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Description</th>
+            <th>Deadline</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var goal in Model)
+        {
+            <tr>
+                <td>@goal.Description</td>
+                <td>@goal.Deadline</td>
+                <td>@goal.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Add Goal</h3>
+<form asp-action="AddGoal" method="post">
+    <div class="form-group">
+        <label for="description">Description</label>
+        <input name="description" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label for="deadline">Deadline</label>
+        <input name="deadline" type="datetime-local" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>

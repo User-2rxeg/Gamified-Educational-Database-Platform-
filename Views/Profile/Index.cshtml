@@ -1,0 +1,26 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model Profile
+
+<h2>Profile</h2>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (Model != null)
+{
+    <p>Email: @User.Identity.Name</p>
+    <p>Name: @Model.Learner.Name</p>
+    <p>Preferred Content Type: @Model.PreferredContentType</p>
+    <p>Emotional State: @Model.EmotionalState</p>
+    <p>Personality Type: @Model.PersonalityType</p>
+    @if (!string.IsNullOrEmpty(Model.Learner.ProfilePicturePath))
+    {
+        <img src="@Model.Learner.ProfilePicturePath" alt="Profile Picture" width="100" />
+    }
+    <a asp-action="Edit" class="btn btn-primary">Edit Profile</a>
+}
+else
+{
+    <p>No profile found. <a asp-action="Edit">Create Profile</a></p>
+}

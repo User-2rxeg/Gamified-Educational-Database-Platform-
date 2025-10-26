@@ -1,0 +1,33 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model IEnumerable<DiscussionForum>
+
+<h2>Discussion Forums</h2>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@foreach (var forum in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>@forum.Title</h5>
+            <p>@forum.Description</p>
+            <p>Last Active: @forum.LastActive</p>
+            <h6>Posts</h6>
+            <ul>
+                @foreach (var post in forum.Posts)
+                {
+                    <li><strong>@post.User.Name:</strong> @post.Content <small>@post.Timestamp</small></li>
+                }
+            </ul>
+            <form asp-action="AddPost" method="post">
+                <input type="hidden" name="forumId" value="@forum.ForumId" />
+                <div class="form-group">
+                    <textarea name="content" class="form-control" placeholder="Add a post"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Post</button>
+            </form>
+        </div>
+    </div>
+}

@@ -1,0 +1,29 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model Profile
+
+<h2>Edit Profile</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="ProfileId" />
+    <div class="form-group">
+        <label asp-for="PreferredContentType"></label>
+        <input asp-for="PreferredContentType" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="EmotionalState"></label>
+        <input asp-for="EmotionalState" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="PersonalityType"></label>
+        <input asp-for="PersonalityType" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+<form asp-action="UploadPicture" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="profilePicture">Profile Picture</label>
+        <input type="file" name="profilePicture" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-secondary">Upload</button>
+</form>

@@ -1,0 +1,37 @@
+﻿@using Gamified_Educational_Database_Platform_.Models
+
+@model IEnumerable<Quest>
+
+<h2>My Quests</h2>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Deadline</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var quest in Model)
+        {
+            <tr>
+                <td>@quest.Title</td>
+                <td>@quest.Description</td>
+                <td>@quest.Deadline</td>
+                <td>
+                    <a asp-action="Participants" asp-route-id="@quest.QuestId" class="btn btn-primary">Participants</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Progress" class="btn btn-secondary">View Progress</a>

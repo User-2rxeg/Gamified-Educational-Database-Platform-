@@ -1,0 +1,151 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "Assessment Analytics";
+}
+
+<div class="container mt-4">
+    <h2>Assessment Analytics</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Assessment Performance Overview</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Statistics</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Assessment</th>
+                                    <th>Average</th>
+                                    <th>Max</th>
+                                    <th>Min</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var score in Model)
+                                {
+                                    <tr>
+                                        <td>@score.AssessmentTitle</td>
+                                        <td>@Math.Round(score.AverageScore, 2)</td>
+                                        <td>@score.MaxScore</td>
+                                        <td>@score.MinScore</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action" onclick="exportData()">
+                            <i class="bi bi-download"></i> Export Data
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" onclick="printReport()">
+                            <i class="bi bi-printer"></i> Print Report
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#notifyStudentsModal">
+                            <i class="bi bi-bell"></i> Notify Students
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Notification Modal -->
+<div class="modal fade" id="notifyStudentsModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Send Notification to Students</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="notificationForm">
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Urgency Level</label>
+                        <select class="form-select">
+                            <option value="Info">Info</option>
+                            <option value="Warning">Warning</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="sendNotification()">Send Notification</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Initialize performance chart
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        const data = @Html.Raw(Json.Serialize(Model));
+        
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: data.map(d => d.AssessmentTitle),
+                datasets: [{
+                    label: 'Average Score',
+                    data: data.map(d => d.AverageScore),
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        function exportData() {
+            // Implement export functionality
+            alert('Exporting data...');
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        function sendNotification() {
+            // Implement notification sending
+            alert('Sending notifications to students...');
+            $('#notifyStudentsModal').modal('hide');
+        }
+    </script>
+}
